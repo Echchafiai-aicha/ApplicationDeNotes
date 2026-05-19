@@ -1,0 +1,21 @@
+{
+  "name": "timekeepers-applicationdenotes",
+  "version": "1.0.0",
+  "description": "**My Note** est une application web simple qui permet aux utilisateurs de créer, rechercher, archiver, restaurer et supprimer des notes. Elle utilise **HTML**, **CSS**, et **JavaScript** (avec `localStorage` pour la persistance des données côté client).",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zainabztnn/TimeKeepers-ApplicationDeNotes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Zainabztnn/TimeKeepers-ApplicationDeNotes/issues"
+  },
+  "homepage": "https://github.com/Zainabztnn/TimeKeepers-ApplicationDeNotes#readme"
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head> 
+  <!-- Métadonnées de base -->
+  <meta charset="UTF-8" />
+  <title>My Note</title>
+  <link rel="website icon" href="note-icon.png" type="png">
+  <!-- Feuilles de style -->
+  <link rel="stylesheet" href="style.css" >
+  <!-- Bibliothèque d'icônes Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <!-- Configuration du viewport pour le responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Script JavaScript (chargé en différé) -->
+  <script src="script.js" defer></script>
+
+</head>
+<body>
+  <!-- En-tête de la page -->
+  <header>
+    <!-- Logo de l'application -->
+    <img src="logomynotes.png" alt="Logo My Note" class="logo-image">
+    <!-- Bouton du menu hamburger (visible sur mobile) -->
+    <button class="menu-icon" id="menu-icon"><i class="fas fa-bars"></i></button>
+    <!-- Navigation principale -->
+    <nav class="menu">
+      <div class="choix" role="button" tabindex="0">Note</div> 
+      <div class="choix">Archive</div>
+      <div class="choix">Corbeille</div> 
+       <!-- Bouton des paramètres -->
+      <button class="choix" id="settingsBtn"><i class="fas fa-gear"></i></button>
+    </nav>
+    <!-- Barre de recherche -->
+    <div class="Rechercher">
+      <input type="search" id="searchInput" placeholder="Rechercher dans les notes..." /><br>
+    </div>  
+
+  </header>
+  <!-- Contenu principal de la page -->
+  <main>
+  <div class="main-container">
+    <!-- Section d'édition de note -->
+   <div class="note-editor-container">
+    <div class="note-editor-card">
+    <!-- Champ pour le titre de la note -->
+    <input type="text" class="note-title" placeholder="Titre de la note">
+     <!-- Zone de texte pour le contenu de la note -->
+    <textarea class="note-content" placeholder="Écrivez votre note ici..."></textarea>
+    <!-- Boutons d'action -->
+    <div class="note-actions">
+      <button id="saveBtn">Enregistrer</button>
+      <button id="clearBtn">Annuler</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- Liste des notes existantes -->
+   <div class="notes-list-container">
+      <div class="notes-list"></div>
+   </div>
+  <!-- Modal des paramètres (caché par défaut) -->
+   <div id="settingsModal" class="modal hidden">
+   <div class="modal-content">
+     <!-- Bouton de fermeture du modal -->
+    <span class="close-btn">&times;</span>
+     <!-- Titre du modal -->
+    <h2 class="pra">Paramètres</h2>
+     <!-- Section Thème -->
+    <section>
+      <h3>Thème</h3>
+      <label for="themeSelect">Sélectionner un thème :</label>
+      <select id="themeSelect">
+        <option value="dark">Sombre</option>
+        <option value="light">Clair</option>
+        <option value="system">Système</option>
+      </select>
+    </section>
+     <!-- Section Aide -->
+    <section>
+      <h3>Aide</h3>
+      <p>Cette application permet de créer, archiver et supprimer des notes.</p>
+    </section>
+    <!-- Section Feedback -->
+    <section>
+      <h3>Feedback</h3>
+      <textarea placeholder="Laissez vos suggestions ici..." rows="4"></textarea>
+      <button type="button" class="submit-feedback">Envoyer</button>
+    </section>
+    <!-- Section Coordonnées personnelles -->
+    <section>
+      <h3>Coordonnées personnelles</h3>
+      <form>
+        <label>Prénom : <input type="text" name="prenom" /></label>
+        <label>Nom : <input type="text" name="nom" /></label>
+        <label>Email : <input type="email" name="email" /></label>
+        <button type="submit">Enregistrer</button>
+      </form>
+     </section>
+    </div>
+    </div> 
+
+  </main>
+</body>
+</html>

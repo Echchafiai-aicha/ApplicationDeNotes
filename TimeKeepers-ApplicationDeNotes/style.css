@@ -1,0 +1,903 @@
+/* ========== RESET & BASE ========== */
+/* Réinitialisation des styles par défaut */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Styles pour les actions des notes */
+.note-actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.note-actions button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+/* Message quand il n'y a pas de notes */
+.empty-message {
+  text-align: center;
+  color: #000000;
+  padding: 20px;
+}
+/* Styles de base du body */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #2d2d2d;
+  color: #202124;
+  animation: yellowPulse 15s infinite alternate;
+}
+/* ============== Pour le thème sombre ================ */
+body.dark-theme {
+  animation: yellowPulse 15s infinite alternate;
+}
+@keyframes yellowPulse {
+  0% {
+    background-color: #646363;  
+  }
+  20% {
+    background-color: #5a5a34; 
+  }
+  40% {
+    background-color: #4a4a2a; 
+  }
+  60% {
+    background-color: #3a3a2a;  
+  }
+  80% {
+    background-color: #2d2d2d;  
+  }
+  100% {
+    background-color: #33331a; 
+  }
+}
+
+/* ============== Pour le thème clair ================ */
+body.light-theme {
+  animation: yellowPulseLight 15s infinite alternate;
+}
+
+@keyframes yellowPulseLight {
+  0% {
+    background-color: #ffffff;
+  }
+  20% {
+    background-color: #fffde7;
+  }
+  40% {
+    background-color: #fff9c4;
+  }
+  60% {
+    background-color: #fffde7;
+  }
+  80% {
+    background-color: #ffffff;
+  }
+  100% {
+    background-color: #fff8e1;
+  }
+}
+
+/* ========== HEADER ========== */
+header {
+  display: grid;
+  grid-template-areas:
+    "logo title menu"
+    "search search search";
+  align-items: center;
+  padding: 12px 24px;
+  background: rgb(184, 166, 8);
+  box-shadow: 0 1px 2px rgba(31, 24, 24, 0.1);
+  position: fixed;  
+  top: 0;  
+  left: 0;  
+  right: 0; 
+  z-index: 1000; 
+  animation: headerPulse 15s infinite alternate;
+}
+/* Version du header pour le thème sombre */
+body.dark-theme header {
+  animation: headerPulse 15s infinite alternate;
+}
+/* Animation du header pour thème sombre */
+@keyframes headerPulse {
+  0% {
+    background-color: #202020;
+    border-bottom: 1px solid #3a3a2a;
+  }
+  20% {
+    background-color: #2a2a1a;
+    border-bottom: 1px solid #4a4a2a;
+  }
+  40% {
+    background-color: #33331a;
+    border-bottom: 1px solid #5a5a2a;
+  }
+  60% {
+    background-color: #2a2a1a;
+    border-bottom: 1px solid #4a4a2a;
+  }
+  80% {
+    background-color: #202020;
+    border-bottom: 1px solid #3a3a2a;
+  }
+  100% {
+    background-color: #252515;
+    border-bottom: 1px solid #4a4a2a;
+  }
+}
+
+/* Version du header pour le thème clair */
+body.light-theme header {
+  animation: headerPulseLight 15s infinite alternate;
+}
+/* Animation du header pour thème clair */
+@keyframes headerPulseLight {
+  0% {
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #fff9c4;
+  }
+  20% {
+    background-color: #fffde7;
+    border-bottom: 1px solid #ffecb3;
+  }
+  40% {
+    background-color: #fff9c4;
+    border-bottom: 1px solid #ffe082;
+  }
+  60% {
+    background-color: #fffde7;
+    border-bottom: 1px solid #ffecb3;
+  }
+  80% {
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #fff9c4;
+  }
+  100% {
+    background-color: #fff8e1;
+    border-bottom: 1px solid #ffecb3;
+  }
+}
+/* ========== THÈME CLAIR ========== */
+ body.light-theme .menu-icon{
+  color: #000;
+ }
+body.light-theme {
+  background-color: #ffffff;
+  color: #181717;  
+}
+
+/* Texte dans le header en thème clair */
+body.light-theme header {
+  color: #161515;
+}
+
+body.light-theme .choix {
+  color:#353434;
+}
+
+body.light-theme .choix:hover {
+  color: #b3a211;  
+}
+
+/* Zone de recherche en thème clair */
+body.light-theme .Rechercher input {
+  color: #000000;
+  background-color:#eeede7;
+  border: 1px solid #dddddd;
+}
+
+/* Éditeur de notes en Thème clair */
+body.light-theme .note-title,
+body.light-theme .note-content {
+  color: #141414;
+  background-color: #eeede7;  
+  border: 1px solid #dddddd;  
+}
+/* Style au focus pour l'éditeur */
+body.light-theme .note-title:focus,
+body.light-theme .note-content:focus {
+  background-color: #ffffff;
+  outline: 2px solid #b3a211;
+}
+
+/* Liste des notes */
+body.light-theme .note-item {
+  background:#eeede7;
+  color: #000000;
+  border: 1px solid #eeeeee;
+  font-weight: normal;
+}
+
+/* ================  Modal paramètres en thème clair ================= */
+body.light-theme #settingsModal .modal-content {
+  background-color:#f7f7f7;
+  color: #0e0d0d;
+}
+
+body.light-theme #settingsModal section {
+  border-bottom: 1px solid #eeeeee;
+}
+
+body.light-theme #settingsModal label {
+  color:#030303;
+}
+
+body.light-theme #settingsModal input,
+body.light-theme #settingsModal textarea,
+body.light-theme #settingsModal select {
+  background-color: #ffffff;
+  color: #1d1d1d;
+  border: 1px solid #dddddd;
+}
+
+body.light-theme #settingsModal .close-btn {
+  color: #000000;
+}
+
+body.light-theme #settingsModal .close-btn:hover {
+  color: #ccbb21;
+}
+
+/* Boutons */
+body.light-theme #saveBtn,
+body.light-theme #clearBtn,
+body.light-theme .submit-feedback {
+  color: #000000;
+}
+
+/* Texte d'aide dans les paramètres */
+body.light-theme #settingsModal p {
+  color: #333333;
+}
+ 
+
+/* ========== IMAGE ========== */
+.logo-image {
+  height:90px; 
+  width: 50%;
+  margin-right: 16px;  
+  object-fit: contain;
+  padding: 0px;
+  
+   
+}
+
+.logo-image:hover {
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+/* Positionnement des éléments du header */
+.logo { grid-area: logo; align-self: center; }
+.menu { grid-area: menu; justify-self: end; }
+.Rechercher { grid-area: search; }
+
+/* ========== MENU STYLE ========== */
+.menu {
+  display: flex;
+  gap: 16px;
+}
+
+.choix {
+  padding: 8px 12px;
+  color: #fdfeff;
+  border-radius: 4px;
+  transition: all 0.2s;
+  font-weight: bold;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.choix:hover {
+  background: #636364;
+  color:#b3a211;
+}
+
+/* ========== BARRE DE RECHERCHE ========== */
+.Rechercher {
+  width: 100%;
+  max-width: 720px;
+  margin: 16px auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1000;
+  margin-right: 200px;
+
+
+}
+
+.Rechercher input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #2f3031;
+  border-radius: 24px;
+  font-size: 16px;
+  outline: none;
+  background-color: rgb(252, 248, 248);
+  padding: 10px 15px;
+  color: #000000;
+   margin-right: 50px;
+  transition: all 0.2s;
+  
+}
+
+/* ========== MENU HAMBURGER ========== */
+.menu-icon {
+  display: none; /* Caché par défaut */
+  background: none;
+  border: none;
+  color: #fdfeff;
+  font-size: 24px;
+  cursor: pointer;
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  z-index: 1001;
+}
+
+/* Menu déroulant */
+.menu {
+  display: flex;
+  gap: 16px;
+  
+}
+
+/* ========== VERSION MOBILE ========== */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block; /* Afficher le bouton menu sur mobile */
+    color: #f3eded;
+  }
+  
+  .menu {
+    display: none; /* Cacher le menu par défaut */
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: #b3ac71;
+    flex-direction: column;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+  }
+  
+  .menu.show {
+    display: flex; /* Afficher quand la classe show est ajoutée */
+  }
+  
+  .logo-image {
+    height: 32px; /* Taille plus petite pour mobile */
+  }
+  
+  /* Ajustements pour l'éditeur de notes */
+  main {
+    margin-right: 150px;
+    padding: 0 20px;
+      
+  }
+  
+  .note-content {
+    width: 100%;
+     
+  }
+}
+/* ========== MAIN ========== */
+main {
+  margin-top: 200px;
+  margin-left: 90px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+
+}
+
+
+/* ========== ÉDITEUR DE NOTES ========== */
+.note-title {
+  width: 100%;
+  font-size: 1.5rem;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 50px;
+  background-color: white;
+  color: #000000;
+}
+.note-title:focus {
+   background-color:  #2a2a1a;
+   color: #f3efef;
+   outline: 2px solid #b3a211;
+}
+
+.note-title::placeholder {
+  color: #999;
+}
+.note-title:focus::placeholder {
+  color: #666;
+  opacity: 0.8;
+   
+}
+.note-content {
+  width: 130%;
+  min-height: 100px;
+  padding: 40px;
+  margin-bottom: 20px; 
+  font-size: 1rem;
+  line-height: 1.6;
+  border-radius: 8px;
+  border: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #0f0f0f;
+  resize: vertical;
+}
+.note-content:focus{
+  background-color: #2a2a1a;
+  color: white;
+  outline: 2px solid #b3a211;
+}
+
+/* ========== BUTTONS ========== */
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#saveBtn, #deleteBtn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#saveBtn {
+  background: #8d6540;
+  color: white;
+}
+
+#clearBtn {
+  background: #fcfeff;
+  color: #23436b;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  header {
+    grid-template-areas:
+      "logo title"
+      "menu menu"
+      "search search";
+  }
+  
+  .menu {
+    justify-self: start;
+    margin: 12px 0;
+  }
+}
+
+/* Styles pour les boutons fixes en bas */
+.fixed-buttons {
+  display: none; /* Caché par défaut */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 12px 24px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  justify-content: center;
+  gap: 20px;
+  z-index: 100;
+}
+
+.fixed-buttons button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+#saveBtn {
+  background-color: #b3a211;
+  color: #0f0f0f;
+ font-weight:bold ;
+}
+
+#clearBtn {
+  background: #c0bebe;
+  color:  #0f0f0f;
+  font-weight: bold;
+}
+
+#saveBtn:hover {
+  background: #c3b330;;
+}
+
+#clearBtn:hover {
+  background: #f0eded;
+}
+
+.note-content:focus + .fixed-buttons,
+.note-title:focus + .note-content + .fixed-buttons {
+  display: flex;
+}
+.new-note-card {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  transition: box-shadow 0.2s;
+}
+
+.new-note-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.note-title,
+.note-content {
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 10px;
+  flex: 1;
+}
+
+
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+
+/* Style des notes existantes comme dans votre maquette */
+.note-item {
+  background: #fff;
+  color: #000;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+
+.note-item-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.note-item-content {
+  color: #202124;
+  margin-bottom: 16px;
+}
+
+.note-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.note-item-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #5f6368;
+  font-size: 14px;
+  padding: 4px 8px;
+}
+
+.note-item-actions button:hover {
+  background: #f1f3f4;
+  border-radius: 4px;
+}
+
+.note-editor-container {
+  width: 100%;
+  max-width: 400px;
+  transition: all 0.3s ease;
+}
+
+/* Ajoutez cette classe pour cacher l'éditeur */
+.note-editor-container.hidden {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 20px;
+}
+/* ========== PARAMÈTRES MODAL ========== */
+#settingsModal .modal-content {
+  background-color: #2d2d2d;
+  color: #fdfeff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+   animation: modalEntrance 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  transform-origin: center;
+}
+@keyframes modalEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+#settingsModal h2.pra {
+  color: #b3a211;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+#settingsModal section {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #444;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+#settingsModal section:hover {
+  transform: translateX(5px);
+}
+
+#settingsModal section:hover::after {
+  width: 100%;
+}
+
+#settingsModal h3 {
+  color: #b3a211;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  position: relative;
+  display: inline-block;
+}
+
+#settingsModal h3::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #b3a211;
+  transition: width 0.3s ease;
+}
+
+#settingsModal h3:hover::after {
+  width: 100%;
+}
+
+#settingsModal label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ddd;
+}
+
+#settingsModal input[type="text"],
+#settingsModal input[type="email"],
+#settingsModal textarea,
+#settingsModal select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: #3d3d3d;
+  border: 1px solid #555;
+  border-radius: 6px;
+  color: #fdfeff;
+   transition: all 0.3s ease;
+  box-shadow: 0 0 0 1px transparent;
+}
+#settingsModal input:focus,
+#settingsModal textarea:focus,
+#settingsModal select:focus {
+  box-shadow: 0 0 0 2px #b3a211;
+  transform: translateY(-2px);
+}
+/* Animation du bouton de feedback */
+.submit-feedback {
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-feedback::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(179, 162, 17, 0.3), transparent);
+  transition: all 0.6s ease;
+}
+
+.submit-feedback:hover::before {
+  left: 100%;
+}
+/* Animation de fermeture */
+#settingsModal.closing .modal-content {
+  animation: modalExit 0.4s ease forwards;
+}
+
+@keyframes modalExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+/* Pulse sur les éléments importants */
+@keyframes importantPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.important-animation {
+  animation: importantPulse 2s infinite;
+}
+
+#settingsModal textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#settingsModal .close-btn {
+  color: #fdfeff;
+  font-size: 24px;
+  transition: color 0.2s;
+}
+
+#settingsModal .close-btn:hover {
+  color: #b3a211;
+}
+
+/* Style pour le select de thème */
+#settingsModal select {
+  padding: 8px 12px;
+  background-color: #3d3d3d;
+  color: #fdfeff;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Style pour les options */
+#settingsModal option {
+  background-color: #2d2d2d;
+  padding: 8px;
+}
+
+/* Bouton de soumission (si vous en ajoutez un) */
+#settingsModal button[type="submit"] {
+  background-color: #b3a211;
+  color: #65695c;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  display: block;
+  margin: 20px auto 0;
+  transition: background-color 0.2s;
+}
+
+#settingsModal button[type="submit"]:hover {
+  background-color: #c3b330;
+}
+
+/* Style pour le formulaire de coordonnées */
+#settingsModal form {
+  display: grid;
+  gap: 12px;
+}
+
+#settingsModal form label {
+  display: grid;
+  gap: 5px;
+}
+.submit-feedback{
+ background-color: #b3a211;
+  color: #2d2d2d;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  display: block;
+  margin: 20px auto 0;
+  transition: background-color 0.2s;
+
+}
+.submit-feedback:hover {
+  background-color: #c3b330;
+}
+
+.dark-theme {
+  background-color: #2d2d2d;
+  color: #fdfeff;
+}
+
+.light-theme {
+  background-color: #ffffff;
+  color: #202124;
+}
+
+.hidden {
+  display: none !important;
+}
+ 
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3); /* fond semi-transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
