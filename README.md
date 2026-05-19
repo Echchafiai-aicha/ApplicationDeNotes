@@ -38,7 +38,7 @@
 
 ##  Captures d’écran 
 Dans un ordinateur : 
-![alt text](image-2.png)
+![alt text](TimeKeepers-ApplicationDeNotes/image-2.png)
 ![alt text](image.png)
 
 Dans un téléphone : 
