@@ -39,10 +39,10 @@
 ##  Captures d’écran 
 Dans un ordinateur : 
 ![alt text](TimeKeepers-ApplicationDeNotes/image-2.png)
-![alt text](TimeKeepers-ApplicationDeNotes/iimage.png)
+![alt text](TimeKeepers-ApplicationDeNotes/image.png)
 
 Dans un téléphone : 
-![alt text](TimeKeepers-ApplicationDeNotes/iAppPhone.png)
+![alt text](TimeKeepers-ApplicationDeNotes/AppPhone.png)
 
  
 
