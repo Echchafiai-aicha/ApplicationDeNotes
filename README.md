@@ -1,4 +1,4 @@
-# TimeKeepers-ApplicationDeNotes
+#ApplicationDeNotes
 # 📝 My Note – Application de prise de notes en ligne
 
 **My Note** est une application web simple qui permet aux utilisateurs de créer, rechercher, archiver, restaurer et supprimer des notes. Elle utilise **HTML**, **CSS**, et **JavaScript** (avec `localStorage` pour la persistance des données côté client).
